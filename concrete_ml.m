@@ -4,6 +4,9 @@
 clear;
 clc;
 close all;
+if ~isfolder('figures')
+    mkdir('figures');
+end
 
 %% Part A - Load and Inspect Data
 
@@ -28,6 +31,7 @@ summary(data);
 
 % Distribution of concrete strength
 figure;
+theme light;
 histogram(data.Strength);
 title('Distribution of Concrete Compressive Strength');
 xlabel('Compressive Strength (MPa)');
@@ -37,6 +41,7 @@ saveas(gcf, 'figures/strength_histogram.png');
 
 % Age versus strength
 figure;
+theme light;
 scatter(data.Age, data.Strength, 'filled');
 title('Curing Age vs Compressive Strength');
 xlabel('Age (days)');
@@ -46,6 +51,7 @@ saveas(gcf, 'figures/age_vs_strength.png');
 
 % Cement content versus strength
 figure;
+theme light;
 scatter(data.Cement, data.Strength, 'filled');
 title('Cement Content vs Compressive Strength');
 xlabel('Cement Content (kg/m^3)');
@@ -57,6 +63,7 @@ saveas(gcf, 'figures/cement_vs_strength.png');
 R = corrcoef(table2array(data));
 
 figure;
+theme light;
 heatmap(data.Properties.VariableNames, ...
     data.Properties.VariableNames, R);
 title('Correlation Between Concrete Variables');
@@ -124,6 +131,7 @@ disp(Model{bestIndex});
 
 % Predicted versus actual strength
 figure;
+theme light;
 scatter(ytest, forestPred, 'filled');
 hold on;
 plot([min(ytest) max(ytest)], ...
@@ -139,6 +147,7 @@ saveas(gcf, 'figures/predicted_vs_actual.png');
 residuals = ytest - forestPred;
 
 figure;
+theme light;
 scatter(forestPred, residuals, 'filled');
 yline(0, 'r--');
 title('Residual Plot - Bagged Trees');
@@ -151,6 +160,7 @@ saveas(gcf, 'figures/residual_plot.png');
 importance = predictorImportance(forestModel);
 
 figure;
+theme light;
 bar(importance);
 xticks(1:8);
 xticklabels(data.Properties.VariableNames(1:8));
